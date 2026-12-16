@@ -1,5 +1,5 @@
 import { Clock, MapPin, MessageCircle } from 'lucide-react';
-import { waLink } from '../data/clinicData';
+import { HORARIO, waLink } from '../data/clinicData';
 
 export const Visitanos = () => (
   <section className="glass-card rounded-[26px] p-5 space-y-4 text-[13px] text-[#3E4B62] dark:text-[#CBD5E1]">
@@ -13,7 +13,7 @@ export const Visitanos = () => (
     </p>
     <p className="flex gap-3">
       <Clock aria-hidden="true" className="w-5 h-5 shrink-0 text-[#2956A4]" />
-      <span>Lunes a viernes, 10:00 a 19:00</span>
+      <span>{HORARIO}</span>
     </p>
     <a href={waLink('Hola, tengo una consulta.')} target="_blank" rel="noreferrer" className="teal-cta w-full min-h-[46px] rounded-full text-white font-semibold flex items-center justify-center gap-2">
       <MessageCircle aria-hidden="true" className="w-4 h-4" /> Escribir por WhatsApp

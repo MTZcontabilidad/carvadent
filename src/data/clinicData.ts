@@ -8,6 +8,9 @@ import {
   Specialist,
 } from '../types/clinic';
 import arancel from './arancel.json';
+import negocio from './negocio.json'; // lo actualiza el bot: horario, días y bloqueos
+
+export const HORARIO = negocio.horario;
 
 export const ARANCEL = arancel;
 
@@ -132,13 +135,15 @@ export const SERVICES: ServiceItem[] = [
   },
 ];
 
-// Próximos 6 días sin contar domingos
-export const DATE_OPTIONS: DateOption[] = Array.from({ length: 10 }, (_, i) => {
+// Próximos 6 días con atención, según la agenda del bot
+const iso = (d: Date) => d.toLocaleDateString('en-CA');
+const bloqueado = (f: string) => (negocio.bloqueos as string[]).some((r) => { const [a, b = a] = r.split('..'); return f >= a && f <= b; });
+export const DATE_OPTIONS: DateOption[] = Array.from({ length: 180 }, (_, i) => {
   const d = new Date();
   d.setDate(d.getDate() + i + 1);
   return d;
 })
-  .filter((d) => d.getDay() !== 0 && d.getDay() !== 6) // atiende lunes a viernes
+  .filter((d) => negocio.dias.includes(String(d.getDay() || 7)) && !bloqueado(iso(d)))
   .slice(0, 6)
   .map((d) => {
     const txt = (o: Intl.DateTimeFormatOptions) => d.toLocaleDateString('es-CL', o).replace('.', '');
@@ -152,14 +157,14 @@ export const DATE_OPTIONS: DateOption[] = Array.from({ length: 10 }, (_, i) => {
     };
   });
 
-export const TIME_SLOTS: string[] = [
-  '10:00',
-  '11:00',
-  '12:00',
-  '15:00',
-  '16:00',
-  '18:00',
-];
+const minutos = (h: string) => Number(h.slice(0, 2)) * 60 + Number(h.slice(3));
+export const TIME_SLOTS: string[] = Array.from(
+  { length: Math.floor((minutos(negocio.fin) - minutos(negocio.inicio)) / negocio.duracion_min) },
+  (_, i) => {
+    const m = minutos(negocio.inicio) + i * negocio.duracion_min;
+    return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+  },
+);
 
 export const INITIAL_APPOINTMENTS: Appointment[] = [];
 

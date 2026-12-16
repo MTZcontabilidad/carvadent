@@ -1,0 +1,8 @@
+{
+ "horario": "Lunes a viernes de 10:00 a 19:00",
+ "inicio": "10:00",
+ "fin": "19:00",
+ "dias": "12345",
+ "duracion_min": 60,
+ "bloqueos": []
+}
