@@ -6,3 +6,8 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# material privado: nunca publicar
+.aistudio/
+public/assets/
+*.xlsx

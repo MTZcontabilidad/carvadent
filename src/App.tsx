@@ -1,5 +1,4 @@
 import { Routes, Route } from 'react-router-dom';
-import { HelmetProvider } from 'react-helmet-async';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import Services from './pages/Services';
@@ -11,7 +10,6 @@ import NotFound from './pages/NotFound';
 
 function App() {
   return (
-    <HelmetProvider>
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
@@ -23,7 +21,6 @@ function App() {
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
-    </HelmetProvider>
   );
 }
 

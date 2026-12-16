@@ -1,100 +1,58 @@
-import { useEffect } from 'react';
-import { formatCLP } from '../data/clinicData';
+import Precios from '../components/Precios';
+import Visitanos from '../components/Visitanos';
+import { CLINIC_INFO, EXAMEN, formatCLP, waLink } from '../data/clinicData';
+import useTitle from '../useTitle';
+
+const PASOS = [
+  ['Elige tratamiento, día y hora', 'En la página de reserva, desde tu celular.'],
+  ['Envía el mensaje por WhatsApp', 'Se escribe solo; tú solo lo envías.'],
+  ['Espera la confirmación', 'La Dra. Claudia aprueba cada hora antes de dejarla reservada.'],
+];
 
 export default function Home() {
-  useEffect(() => {
-    document.title = 'CarvaDent | Clínica Dental Iquique';
-  }, []);
-
+  useTitle('Dentista en Iquique');
   return (
-    <section className="relative py-[80px] lg:py-[120px] overflow-x-hidden bg-gradient-to-br from-[#E2F4F4] via-[#F4FAFA] to-[#DCF0F0] dark:bg-gradient-to-br dark:from-[#0A1019] dark:via-[#0F1724] dark:to-[#0C141F]">
-      <div className="absolute inset-0 -z-10">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed -top-28 -left-24 w-[420px] h-[420px] rounded-full bg-[#8ADCE1]/30 dark:bg-[#15808D]/18 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed -bottom-28 -right-24 w-[480px] h-[480px] rounded-full bg-[#5BC5CE]/22 dark:bg-[#1E3A5F]/28 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed top-1/3 right-1/4 w-[320px] h-[320px] rounded-full bg-white/55 dark:bg-[#22A7B5]/10 blur-3xl"
-        />
-      </div>
-
-      <div className="relative z-10 max-w-[1280px] mx-auto px-5 lg:px-8">
-        <div className="text-center mb-20">
-          <span
-            className="inline-block px-4 py-1.5 rounded-full text-sm font-medium uppercase tracking-wider text-teal-600 bg-teal-50 dark:text-teal-400 dark:bg-teal-900/30"
-          >
-            Cuidado dental integral
-          </span>
+    <>
+      <section className="overflow-hidden bg-noche text-white">
+        <div className="contenedor grid items-center gap-8 py-14 md:grid-cols-[1.4fr_1fr] md:py-24">
+          <div className="space-y-6">
+            <h1 className="!text-white md:!text-[60px]">Tu dentista en Sargento Aldea, Iquique</h1>
+            <p className="max-w-[34rem] text-xl text-plata">
+              Examen inicial con plan de tratamiento y presupuesto por <strong className="text-white">{formatCLP(EXAMEN.precio)}</strong>. Atiende la {CLINIC_INFO.doctor}.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <a href={waLink('Hola, quiero reservar una hora en CarvaDent.')} target="_blank" rel="noreferrer" className="boton boton-claro">Reservar por WhatsApp</a>
+              <a href="#precios" className="boton !bg-transparent border border-plata hover:!bg-white/10">Ver precios</a>
+            </div>
+          </div>
+          <img src="/logo.png" alt="Logo de CarvaDent" width="320" height="312" className="marca-portada mx-auto w-44 md:w-full md:max-w-[320px]" />
         </div>
+      </section>
 
-        <h1 className="font-display text-[48px] lg:text-[64px] font-bold tracking-tight mb-6 text-[#0F292E] dark:text-[#F1F5F9]">
-          Sonrisas saludables sonrisas radiantes
-        </h1>
+      <section id="precios" className="contenedor scroll-mt-20 space-y-6 py-14 md:py-20">
+        <h2>¿Cuánto cuesta?</h2>
+        <Precios />
+      </section>
 
-        <p className="text-[20px] lg:text-[24px] text-[#527076] dark:text-[#94A3B8] leading-relaxed max-w-2xl mx-auto mb-10">
-          Recupera la confianza de tu sonrisa con tratamientos dentales avanzados. En
-          CarvaDent combinamos tecnología de última generación con un trato cálido y
-          personalizado para cada paciente.
-        </p>
-
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* CTA */}
-          <div>
-            <a
-              href="/reservar"
-              className="teal-cta text-center py-4 rounded-full text-lg lg:text-xl font-semibold whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0D1522]"
-            >
-              Reserva tu hora
-            </a>
-          </div>
-
-          {/* Servicios destacados */}
-          <div>
-            <h2 className="font-display text-[20px] lg:text-[24px] font-semibold text-[#0F292E] dark:text-[#F1F5F9] mb-4">Nuestros servicios</h2>
-            <ul className="space-y-3 text-left text-[#527076] dark:text-[#94A3B8] leading-relaxed">
-              <li className="flex items-start gap-3">
-                <span className="w-3 h-3 rounded-full bg-teal-500 dark:bg-teal-400 flex-shrink-0 mt-1" aria-hidden="true" />
-                <span>Limpieza y prevención profesional</span>
+      <section className="bg-niebla">
+        <div className="contenedor space-y-8 py-14 md:py-20">
+          <h2>Cómo pedir tu hora</h2>
+          <ol className="grid gap-6 md:grid-cols-3">
+            {PASOS.map(([titulo, texto], i) => (
+              <li key={titulo} className="border-t-2 border-azul pt-4">
+                <span aria-hidden="true" className="font-display text-3xl font-light text-azul">{i + 1}</span>
+                <h3 className="my-1">{titulo}</h3>
+                <p className="text-gris">{texto}</p>
               </li>
-              <li className="flex items-start gap-3">
-                <span className="w-3 h-3 rounded-full bg-teal-500 dark:bg-teal-400 flex-shrink-0 mt-1" aria-hidden="true" />
-                <span>Blanqueamiento dental profesional</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="w-3 h-3 rounded-full bg-teal-500 dark:bg-teal-400 flex-shrink-0 mt-1" aria-hidden="true" />
-                <span>Estética facial y armonía bucal</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="w-3 h-3 rounded-full bg-teal-500 dark:bg-teal-400 flex-shrink-0 mt-1" aria-hidden="true" />
-                <span>Rehabilitación con prótesis y coronas</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="w-3 h-3 rounded-full bg-teal-500 dark:bg-teal-400 flex-shrink-0 mt-1" aria-hidden="true" />
-                <span>Implantes dentales y ortodoncia</span>
-              </li>
-            </ul>
-          </div>
-
-          {/* Testimonios rápidos */}
-          <div>
-            <h2 className="font-display text-[20px] lg:text-[24px] font-semibold text-[#0F292E] dark:text-[#F1F5F9] mb-4">Lo que dicen nuestros pacientes</h2>
-            <ul className="space-y-3 text-left text-[#527076] dark:text-[#94A3B8] leading-relaxed">
-              <li className="flex items-start gap-3">
-                <span className="w-3 h-3 rounded-full bg-gray-100 dark:bg-gray-800 flex-shrink-0 mt-1" aria-hidden="true" />
-                <span>
-                  "El mejor tratamiento y atención cálida. Súper recomendado para
-                  quienes temen al dentista." — María P.
-                </span>
-              </li>
-            </ul>
-          </div>
+            ))}
+          </ol>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section className="contenedor space-y-6 py-14 md:py-20">
+        <h2>Visítanos</h2>
+        <Visitanos />
+      </section>
+    </>
   );
 }
