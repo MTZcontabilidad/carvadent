@@ -1,0 +1,6 @@
+{
+  "name": "CarvaDent",
+  "description": "A light-mode glassmorphic mobile-first clinic and wellness appointment booking experience.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

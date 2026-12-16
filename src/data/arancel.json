@@ -1,0 +1,277 @@
+[
+ {
+  "categoria": "General",
+  "nombre": "Examen Inicial, plan de tratamiento y presupuesto",
+  "precio": 5000
+ },
+ {
+  "categoria": "Periodoncia",
+  "nombre": "Blanqueamiento LED",
+  "precio": 60000
+ },
+ {
+  "categoria": "Periodoncia",
+  "nombre": "Destartraje supra/subgingival total",
+  "precio": 36000
+ },
+ {
+  "categoria": "Periodoncia",
+  "nombre": "Pulido radicular (por sextante)",
+  "precio": 36000
+ },
+ {
+  "categoria": "Periodoncia",
+  "nombre": "Ferulización (por sextante)",
+  "precio": 45000
+ },
+ {
+  "categoria": "Prevención",
+  "nombre": "Sellante pieza temporal",
+  "precio": 10000
+ },
+ {
+  "categoria": "Prevención",
+  "nombre": "Sellante pieza definitiva",
+  "precio": 10000
+ },
+ {
+  "categoria": "Prevención",
+  "nombre": "Barniz de flúor silano",
+  "precio": 40000
+ },
+ {
+  "categoria": "Prevención",
+  "nombre": "Pack Preventivo (4 sellantes+Profilaxis+Flúor)",
+  "precio": 80000
+ },
+ {
+  "categoria": "Cirugía",
+  "nombre": "Exodoncia simple",
+  "precio": 27000
+ },
+ {
+  "categoria": "Cirugía",
+  "nombre": "Exodoncia compleja",
+  "precio": 40500
+ },
+ {
+  "categoria": "Cirugía",
+  "nombre": "Exodoncia 3er molar erupcionado",
+  "precio": 45000
+ },
+ {
+  "categoria": "Cirugía",
+  "nombre": "Exodoncia por enfermedad periodontal",
+  "precio": 25000
+ },
+ {
+  "categoria": "Cirugía",
+  "nombre": "Gingivectomía 1 pieza",
+  "precio": 30000
+ },
+ {
+  "categoria": "Cirugía",
+  "nombre": "Gingivectomía 1 arcada completa",
+  "precio": 70000
+ },
+ {
+  "categoria": "Cirugía",
+  "nombre": "Remoción fibroma",
+  "precio": 30000
+ },
+ {
+  "categoria": "Cirugía",
+  "nombre": "Retiro sutura",
+  "precio": 10000
+ },
+ {
+  "categoria": "Cirugía",
+  "nombre": "Tratamiento urgencia pericoronaritis",
+  "precio": 45000
+ },
+ {
+  "categoria": "Rehabilitación",
+  "nombre": "Plano de alivio oclusal",
+  "precio": 100000
+ },
+ {
+  "categoria": "Rehabilitación",
+  "nombre": "Resina simple",
+  "precio": 31500
+ },
+ {
+  "categoria": "Rehabilitación",
+  "nombre": "Resina Media",
+  "precio": 36000
+ },
+ {
+  "categoria": "Rehabilitación",
+  "nombre": "Resina compuesta (3 caras)",
+  "precio": 45000
+ },
+ {
+  "categoria": "Rehabilitación",
+  "nombre": "Resina cervical",
+  "precio": 20000
+ },
+ {
+  "categoria": "Rehabilitación",
+  "nombre": "Corona unitaria metal porcelana",
+  "precio": 240000
+ },
+ {
+  "categoria": "Rehabilitación",
+  "nombre": "Corona unitaria libre de metal",
+  "precio": 240000
+ },
+ {
+  "categoria": "Rehabilitación",
+  "nombre": "Prótesis fija plural 3 dientes",
+  "precio": 450000
+ },
+ {
+  "categoria": "Rehabilitación",
+  "nombre": "Prótesis Acrílica",
+  "precio": 195500
+ },
+ {
+  "categoria": "Rehabilitación",
+  "nombre": "Prótesis parcial Flexible",
+  "precio": 250000
+ },
+ {
+  "categoria": "Rehabilitación",
+  "nombre": "Prótesis Parcial Metálica",
+  "precio": 250000
+ },
+ {
+  "categoria": "Rehabilitación",
+  "nombre": "Reparación simple de prótesis",
+  "precio": 50000
+ },
+ {
+  "categoria": "Rehabilitación",
+  "nombre": "Reparación compleja de prótesis",
+  "precio": 70000
+ },
+ {
+  "categoria": "Rehabilitación",
+  "nombre": "Carillas directas en resina",
+  "precio": 72000
+ },
+ {
+  "categoria": "Rehabilitación",
+  "nombre": "Carillas Porcelana",
+  "precio": 220000
+ },
+ {
+  "categoria": "Rehabilitación",
+  "nombre": "Provisorio acrílico",
+  "precio": 36000
+ },
+ {
+  "categoria": "Rehabilitación",
+  "nombre": "Incrustación estética",
+  "precio": 72000
+ },
+ {
+  "categoria": "Rehabilitación",
+  "nombre": "Perno-muñón colado",
+  "precio": 60000
+ },
+ {
+  "categoria": "Rehabilitación",
+  "nombre": "Poste de fibra de vidrio",
+  "precio": 36000
+ },
+ {
+  "categoria": "Rehabilitación",
+  "nombre": "Cementación corona",
+  "precio": 36000
+ },
+ {
+  "categoria": "Rehabilitación",
+  "nombre": "Cementación puente",
+  "precio": 54000
+ },
+ {
+  "categoria": "Rehabilitación",
+  "nombre": "Desgaste selectivo",
+  "precio": 10000
+ },
+ {
+  "categoria": "Endodoncia Mecanizada",
+  "nombre": "Endodoncia incisivo y canino",
+  "precio": 117000
+ },
+ {
+  "categoria": "Endodoncia Mecanizada",
+  "nombre": "Endodoncia premolar",
+  "precio": 135000
+ },
+ {
+  "categoria": "Endodoncia Mecanizada",
+  "nombre": "Endodoncia molar",
+  "precio": 171000
+ },
+ {
+  "categoria": "Endodoncia Mecanizada",
+  "nombre": "Retratamiento mecanizado incisivo y canino",
+  "precio": 135000
+ },
+ {
+  "categoria": "Endodoncia Mecanizada",
+  "nombre": "Retratamiento mecanizado premolar",
+  "precio": 153000
+ },
+ {
+  "categoria": "Endodoncia Mecanizada",
+  "nombre": "Retratamiento mecanizado molar",
+  "precio": 189000
+ },
+ {
+  "categoria": "Odontopediatría",
+  "nombre": "Pulpotomía",
+  "precio": 81000
+ },
+ {
+  "categoria": "Odontopediatría",
+  "nombre": "Pulpectomía",
+  "precio": 81000
+ },
+ {
+  "categoria": "Odontopediatría",
+  "nombre": "Profilaxis en niños",
+  "precio": 20000
+ },
+ {
+  "categoria": "Estética Facial",
+  "nombre": "Toxina Botulínica (3 zonas)",
+  "precio": 180000
+ },
+ {
+  "categoria": "Estética Facial",
+  "nombre": "Ácido Hialurónico medio",
+  "precio": 180000
+ },
+ {
+  "categoria": "Estética Facial",
+  "nombre": "Mesoterapia",
+  "precio": 40000
+ },
+ {
+  "categoria": "Estética Facial",
+  "nombre": "Lipopapada Enzimática (4 sesiones)",
+  "precio": 162000
+ },
+ {
+  "categoria": "Estética Facial",
+  "nombre": "Liposucción Papada",
+  "precio": 225000
+ },
+ {
+  "categoria": "Estética Facial",
+  "nombre": "Bichectomía",
+  "precio": 207000
+ }
+]
