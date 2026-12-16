@@ -1,3 +1,4 @@
+import { IconoDental, NombreIcono } from './IconoDental';
 import React, { useId } from 'react';
 import { ServiceVisualId, Specialist } from '../types/clinic';
 
@@ -141,6 +142,16 @@ export const OnboardingCenterpiece3D: React.FC<{ slide?: number }> = ({ slide = 
           strokeWidth="1.5"
         />
 
+        <clipPath id={`diente${uid}`}>
+          <path d="M78 78C78 52 100 41 118 50C125.5 53.8 134.5 53.8 142 50C160 41 182 52 182 78C182 108 172 162 155 178C146 186.5 140 168 136 146C134.8 139.5 125.2 139.5 124 146C120 168 114 186.5 105 178C88 162 78 108 78 78Z" />
+        </clipPath>
+        <g clipPath={`url(#diente${uid})`}>
+          <g className="destello">
+            <rect x="40" y="10" width="26" height="220" fill="#FFFFFF" opacity="0.9" />
+            <rect x="74" y="10" width="8" height="220" fill="#FFFFFF" opacity="0.7" />
+          </g>
+        </g>
+
         {/* Soft inner crown shading & glossy specular highlight */}
         <ellipse cx="106" cy="76" rx="18" ry="24" transform="rotate(-14 106 76)" fill={`url(#specularDot${uid})`} />
         <ellipse cx="154" cy="78" rx="12" ry="18" transform="rotate(12 154 78)" fill={`url(#specularDot${uid})`} opacity="0.7" />
@@ -176,11 +187,20 @@ export const OnboardingCenterpiece3D: React.FC<{ slide?: number }> = ({ slide = 
         <circle cx="192" cy="158" r="7.5" fill={`url(#porcelainBody${uid})`} stroke="#FFFFFF" strokeWidth="1.2" />
         <circle cx="68" cy="154" r="3.5" fill="#7699D6" opacity="0.85" />
         {/* Delicate 4-point light shimmer */}
-        <path d="M188 64L190.5 70L196.5 72.5L190.5 75L188 81L185.5 75L179.5 72.5L185.5 70L188 64Z" fill="#FFFFFF" opacity="0.92" />
-        <path d="M62 104L63.5 108L67.5 109.5L63.5 111L62 115L60.5 111L56.5 109.5L60.5 108L62 104Z" fill="#FFFFFF" opacity="0.85" />
+        <path className="brillo" d="M188 64L190.5 70L196.5 72.5L190.5 75L188 81L185.5 75L179.5 72.5L185.5 70L188 64Z" fill="#FFFFFF" opacity="0.92" />
+        <path className="brillo" style={{ animationDelay: '1.2s' }} d="M62 104L63.5 108L67.5 109.5L63.5 111L62 115L60.5 111L56.5 109.5L60.5 108L62 104Z" fill="#FFFFFF" opacity="0.85" />
       </svg>
     </div>
   );
+};
+
+const ICONO_DE: Record<ServiceVisualId, NombreIcono> = {
+  whitening: 'blanqueamiento',
+  cleaning: 'limpieza',
+  implant: 'corona',
+  aligners: 'examen',
+  hydration: 'estetica',
+  diagnostics: 'examen',
 };
 
 export const ServiceVisual3D: React.FC<{
@@ -188,147 +208,13 @@ export const ServiceVisual3D: React.FC<{
   size?: 'sm' | 'md' | 'lg';
   animated?: boolean;
 }> = ({ visualId, size = 'md', animated = false }) => {
-  const uid = useId().replace(/:/g, '');
-  const dim = size === 'sm' ? 'w-12 h-12' : size === 'lg' ? 'w-36 h-36' : 'w-14 h-14';
-  const floatCls = animated ? 'animate-float-gentle' : '';
-
-  switch (visualId) {
-    case 'whitening':
-      return (
-        <svg viewBox="0 0 120 120" className={`${dim} ${floatCls} drop-shadow-[0_10px_16px_rgba(41,86,164,0.16)]`} aria-hidden="true">
-          <defs>
-            <radialGradient id={`svWhite${uid}`} cx="32%" cy="25%" r="75%">
-              <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="60%" stopColor="#E7ECF5" />
-              <stop offset="100%" stopColor="#ACBCD7" />
-            </radialGradient>
-            <linearGradient id={`svBeam${uid}`} x1="78" y1="16" x2="112" y2="44" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#3E6CBC" />
-              <stop offset="100%" stopColor="#1B4182" />
-            </linearGradient>
-          </defs>
-          <ellipse cx="56" cy="70" rx="42" ry="12" stroke="#FFFFFF" strokeOpacity="0.8" strokeWidth="1.8" fill="none" />
-          <path
-            d="M32 45C32 32 43 26 52 31C55.5 33 60.5 33 64 31C73 26 84 32 84 45C84 61 79 88 70 96C65 100 62 91 60 80C59.4 76.5 56.6 76.5 56 80C54 91 51 100 46 96C37 88 32 61 32 45Z"
-            fill={`url(#svWhite${uid})`}
-            stroke="#FFFFFF"
-            strokeWidth="1.5"
-          />
-          <ellipse cx="47" cy="44" rx="7" ry="11" fill="#FFFFFF" opacity="0.85" />
-          {/* Precision light applicator glint */}
-          <path d="M88 20L92 30L102 34L92 38L88 48L84 38L74 34L84 30L88 20Z" fill={`url(#svBeam${uid})`} />
-          <circle cx="98" cy="54" r="3.5" fill="#527DC6" opacity="0.8" />
-        </svg>
-      );
-
-    case 'cleaning':
-      return (
-        <svg viewBox="0 0 120 120" className={`${dim} ${floatCls} drop-shadow-[0_10px_16px_rgba(41,86,164,0.15)]`} aria-hidden="true">
-          <defs>
-            <linearGradient id={`svAqua${uid}`} x1="25" y1="20" x2="95" y2="100" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#ECF1F9" />
-              <stop offset="60%" stopColor="#ADC1E4" />
-              <stop offset="100%" stopColor="#3D68B1" />
-            </linearGradient>
-          </defs>
-          <circle cx="60" cy="60" r="40" fill="#D7E0F1" fillOpacity="0.5" />
-          <path
-            d="M60 22C60 22 90 54 90 73C90 89.6 76.6 102 60 102C43.4 102 30 89.6 30 73C30 54 60 22 60 22Z"
-            fill={`url(#svAqua${uid})`}
-            stroke="#FFFFFF"
-            strokeWidth="2"
-          />
-          <path d="M46 72C46 61 54 48 59 40" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" opacity="0.85" />
-          <circle cx="84" cy="34" r="6" fill="#FFFFFF" opacity="0.9" />
-          <circle cx="34" cy="44" r="4" fill="#6A8FCF" opacity="0.85" />
-        </svg>
-      );
-
-    case 'implant':
-      return (
-        <svg viewBox="0 0 120 120" className={`${dim} ${floatCls} drop-shadow-[0_10px_16px_rgba(41,86,164,0.16)]`} aria-hidden="true">
-          <defs>
-            <linearGradient id={`svStem${uid}`} x1="46" y1="62" x2="74" y2="104" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#5F85C6" />
-              <stop offset="100%" stopColor="#1B407F" />
-            </linearGradient>
-            <radialGradient id={`svCrown${uid}`} cx="35%" cy="25%" r="75%">
-              <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="65%" stopColor="#E2E9F4" />
-              <stop offset="100%" stopColor="#B1BED6" />
-            </radialGradient>
-          </defs>
-          {/* Bio-titanium precision base */}
-          <path d="M48 64H72L68 98C67.5 101 64.5 103 60 103C55.5 103 52.5 101 52 98L48 64Z" fill={`url(#svStem${uid})`} />
-          <path d="M49 74H71M50 83H70M52 92H68" stroke="#FFFFFF" strokeOpacity="0.65" strokeWidth="2.2" strokeLinecap="round" />
-          {/* Ceramic top crown */}
-          <path
-            d="M36 42C36 28 48 22 57 26C59 27 61 27 63 26C72 22 84 28 84 42C84 54 78 65 70 66H50C42 65 36 54 36 42Z"
-            fill={`url(#svCrown${uid})`}
-            stroke="#FFFFFF"
-            strokeWidth="1.8"
-          />
-          <ellipse cx="49" cy="39" rx="7" ry="10" fill="#FFFFFF" opacity="0.85" />
-        </svg>
-      );
-
-    case 'aligners':
-      return (
-        <svg viewBox="0 0 120 120" className={`${dim} ${floatCls} drop-shadow-[0_10px_16px_rgba(41,86,164,0.15)]`} aria-hidden="true">
-          <defs>
-            <linearGradient id={`svTray${uid}`} x1="20" y1="36" x2="100" y2="86" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="55%" stopColor="#D8E1F1" />
-              <stop offset="100%" stopColor="#94AEDA" />
-            </linearGradient>
-          </defs>
-          <rect x="20" y="38" width="80" height="44" rx="22" fill={`url(#svTray${uid})`} stroke="#FFFFFF" strokeWidth="2.5" />
-          <rect x="31" y="48" width="16" height="24" rx="6" fill="#FFFFFF" fillOpacity="0.9" stroke="#2956A4" strokeWidth="2" />
-          <rect x="52" y="48" width="16" height="24" rx="6" fill="#FFFFFF" fillOpacity="0.9" stroke="#2956A4" strokeWidth="2" />
-          <rect x="73" y="48" width="16" height="24" rx="6" fill="#FFFFFF" fillOpacity="0.9" stroke="#2956A4" strokeWidth="2" />
-          <path d="M26 60H94" stroke="#2956A4" strokeWidth="2.4" strokeLinecap="round" />
-          <circle cx="39" cy="60" r="2.5" fill="#2956A4" />
-          <circle cx="60" cy="60" r="2.5" fill="#2956A4" />
-          <circle cx="81" cy="60" r="2.5" fill="#2956A4" />
-        </svg>
-      );
-
-    case 'hydration':
-      return (
-        <svg viewBox="0 0 120 120" className={`${dim} ${floatCls} drop-shadow-[0_10px_16px_rgba(41,86,164,0.15)]`} aria-hidden="true">
-          <defs>
-            <linearGradient id={`svVial${uid}`} x1="36" y1="24" x2="84" y2="98" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="50%" stopColor="#D9E2F3" />
-              <stop offset="100%" stopColor="#5F85C7" />
-            </linearGradient>
-          </defs>
-          <rect x="46" y="18" width="28" height="12" rx="6" fill="#2956A4" />
-          <rect x="34" y="28" width="52" height="72" rx="20" fill={`url(#svVial${uid})`} stroke="#FFFFFF" strokeWidth="2.2" />
-          <path d="M40 64C48 58 72 70 80 62V80C80 88 73 94 65 94H55C47 94 40 88 40 80V64Z" fill="#26529F" fillOpacity="0.5" />
-          <path d="M56 46H64V54H72V62H64V70H56V62H48V54H56V46Z" fill="#FFFFFF" />
-          <circle cx="76" cy="40" r="3" fill="#FFFFFF" />
-        </svg>
-      );
-
-    case 'diagnostics':
-    default:
-      return (
-        <svg viewBox="0 0 120 120" className={`${dim} ${floatCls} drop-shadow-[0_10px_16px_rgba(41,86,164,0.15)]`} aria-hidden="true">
-          <defs>
-            <radialGradient id={`svLens${uid}`} cx="35%" cy="30%" r="75%">
-              <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="55%" stopColor="#DEE7F5" />
-              <stop offset="100%" stopColor="#7D9DD4" />
-            </radialGradient>
-          </defs>
-          <circle cx="60" cy="60" r="38" fill={`url(#svLens${uid})`} stroke="#FFFFFF" strokeWidth="2.5" />
-          <circle cx="60" cy="60" r="24" fill="none" stroke="#2956A4" strokeWidth="2.2" strokeDasharray="5 4" />
-          <path d="M42 60H51L56 48L64 72L69 60H78" stroke="#2956A4" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="60" cy="60" r="3.5" fill="#2956A4" />
-        </svg>
-      );
-  }
+  const dim = size === 'sm' ? 'w-11 h-11' : size === 'lg' ? 'w-24 h-24 sm:w-36 sm:h-36' : 'w-12 h-12';
+  return (
+    <IconoDental
+      nombre={ICONO_DE[visualId]}
+      className={`${dim} ${animated ? 'animate-float-gentle' : ''} drop-shadow-[0_8px_12px_rgba(41,86,164,0.18)]`}
+    />
+  );
 };
 
 export const SpecialistAvatar: React.FC<{

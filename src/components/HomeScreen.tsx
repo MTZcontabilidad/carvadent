@@ -166,7 +166,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       </header>
 
       {/* Buscador y filtros (en línea desde tablet/escritorio md:) */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div className="flex items-center gap-2.5 md:w-[340px] lg:w-[440px]">
           <div className="glass-pill flex-1 h-12 rounded-full px-4 flex items-center gap-2.5 focus-within:border-[#2956A4]/45 dark:focus-within:border-[#4174CB]/50 transition-colors">
             <Search className="w-[18px] h-[18px] text-[#5D6A81] dark:text-[#94A3B8] shrink-0" />
@@ -208,7 +208,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         <div
           className={`${
             showFilters ? 'flex' : 'hidden md:flex'
-          } items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5`}
+          } items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 md:flex-wrap lg:justify-end md:min-w-0`}
         >
           {CATEGORIES.map((cat) => {
             const selected = activeCategory === cat;
@@ -445,7 +445,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   >
                     <SpecialistAvatar variant={sp.avatarVariant} name={sp.name} size="sm" />
                     <div className="flex-1 min-w-0">
-                      <p className="font-display text-[13px] font-bold text-[#111B2C] dark:text-[#F1F5F9] truncate">
+                      <p className="font-display text-[13px] font-bold text-[#111B2C] dark:text-[#F1F5F9]">
                         {sp.name}
                       </p>
                     </div>

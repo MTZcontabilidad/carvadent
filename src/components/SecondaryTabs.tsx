@@ -13,49 +13,23 @@ import {
   Sun,
   Tag,
 } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
-import { CLINIC_INFO, formatCLP, ARANCEL, waLink } from '../data/clinicData';
+import { CLINIC_INFO, formatCLP, waLink } from '../data/clinicData';
 import {
   Appointment,
   MessageThread,
-  ServiceCategory,
   ServiceItem,
   Specialist,
   WellnessOffer,
 } from '../types/clinic';
 import { ServiceVisual3D, SpecialistAvatar } from './Graphics3D';
-import { Filas } from './Arancel';
-
-const CATEGORIES: ServiceCategory[] = [
-  'Todos',
-  'Odontología',
-  'Estética Facial',
-  'Preventivo',
-  'Restaurativo',
-];
-
-const sinTildes = (t: string) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+import { ListaArancel } from './Arancel';
 
 /* ---------------- PESTAÑA SERVICIOS ---------------- */
 export const ServicesTabView: React.FC<{
   services: ServiceItem[];
   onSelectService: (serviceId: string) => void;
 }> = ({ services, onSelectService }) => {
-  const [category, setCategory] = useState<ServiceCategory>('Todos');
-
-  const [busqueda, setBusqueda] = useState('');
-  const buscado = sinTildes(busqueda.trim());
-  const coincide = (nombre: string) => sinTildes(nombre).includes(buscado);
-  const categoriasArancel = [...new Set(ARANCEL.map((a) => a.categoria))];
-  const encontradas = categoriasArancel.filter((cat) =>
-    ARANCEL.some((a) => a.categoria === cat && coincide(a.nombre))
-  );
   const consulta = waLink('Hola, no sé qué tratamiento necesito. ¿Me orientan?');
-
-  const filtered = useMemo(
-    () => (category === 'Todos' ? services : services.filter((s) => s.category === category)),
-    [services, category]
-  );
 
   return (
     <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 md:pt-8 pb-28 md:pb-14 space-y-5 md:space-y-7">
@@ -64,44 +38,13 @@ export const ServicesTabView: React.FC<{
           <h1 className="font-display text-[22px] md:text-[28px] font-extrabold text-[#111B2C] dark:text-[#F1F5F9] tracking-tight">
             Nuestros Servicios
           </h1>
-          <p className="text-[13px] md:text-[15px] text-[#57647A] dark:text-[#94A3B8] mt-0.5">
-            Valores según el arancel de la clínica.{' '}
-            <a href="#arancel" className="font-semibold text-[#2956A4] dark:text-[#4174CB] underline underline-offset-2">
-              Ver arancel completo
-            </a>
-          </p>
         </div>
 
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 py-0.5">
-          {CATEGORIES.map((cat) => {
-            const active = cat === category;
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setCategory(cat)}
-                className={`min-h-[38px] px-4 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 transition-all cursor-pointer ${
-                  active
-                    ? 'bg-[#2956A4] text-white shadow-[0_8px_18px_rgba(41,86,164,0.25)]'
-                    : 'glass-pill text-[#3E4B62] dark:text-[#CBD5E1] hover:bg-white dark:hover:bg-[#1D2B42]'
-                }`}
-              >
-                {cat}
-              </button>
-            );
-          })}
-        </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-        <AnimatePresence mode="popLayout" initial={false}>
-        {filtered.map((service) => (
-          <motion.button
-            layout
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.96 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+        {services.map((service) => (
+          <button
             key={service.id}
             type="button"
             onClick={() => onSelectService(service.id)}
@@ -122,9 +65,8 @@ export const ServicesTabView: React.FC<{
               </p>
             </div>
             <ChevronRight aria-hidden="true" className="w-4 h-4 text-[#2956A4] dark:text-[#4174CB] shrink-0 transition-transform group-hover:translate-x-1" />
-          </motion.button>
+          </button>
         ))}
-        </AnimatePresence>
         {consulta && (
           <a
             href={consulta}
@@ -141,43 +83,7 @@ export const ServicesTabView: React.FC<{
         )}
       </div>
 
-      <section id="arancel" className="space-y-3 scroll-mt-24">
-        <h2 className="font-display text-[17px] md:text-[20px] font-bold text-[#111B2C] dark:text-[#F1F5F9]">
-          Arancel
-        </h2>
-        <input
-          type="search"
-          value={busqueda}
-          onChange={(e) => setBusqueda(e.target.value)}
-          placeholder="Buscar tratamiento, por ejemplo: resina"
-          aria-label="Buscar en el arancel"
-          className="glass-card w-full md:max-w-md min-h-[48px] rounded-full px-5 text-base md:text-sm text-[#111B2C] dark:text-[#F1F5F9]"
-        />
-        {buscado && encontradas.length === 0 && (
-          <p role="status" className="text-sm text-[#57647A] dark:text-[#94A3B8]">
-            No hay tratamientos con “{busqueda.trim()}”. Prueba otra palabra o consúltanos por WhatsApp.
-          </p>
-        )}
-        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3 items-start">
-          {(buscado ? encontradas : categoriasArancel).map((cat) => (
-            <details key={`${cat}-${!!buscado}`} open={!!buscado} className="group/cat glass-card rounded-[20px] px-4">
-              <summary className="min-h-[56px] flex items-center justify-between gap-3 cursor-pointer text-sm font-bold text-[#111B2C] dark:text-[#F1F5F9]">
-                {cat}
-                <span className="flex items-center gap-2 text-xs font-semibold text-[#57647A]">
-                  {ARANCEL.filter((a) => a.categoria === cat && coincide(a.nombre)).length}
-                  <ChevronRight className="w-4 h-4 text-[#2956A4] transition-transform group-open/cat:rotate-90" />
-                </span>
-              </summary>
-              <div className="pb-3">
-                <Filas categorias={[cat]} filtro={coincide} />
-              </div>
-            </details>
-          ))}
-        </div>
-        <p className="text-xs text-[#57647A] dark:text-[#94A3B8]">
-          Valores referenciales en pesos chilenos. El presupuesto definitivo se entrega en el examen inicial.
-        </p>
-      </section>
+      <ListaArancel />
     </div>
   );
 };

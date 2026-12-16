@@ -188,16 +188,16 @@ details summary::-webkit-details-marker { display: none; }
 .marca { animation: marca 320ms cubic-bezier(0.34, 1.56, 0.64, 1); }
 @keyframes marca { from { transform: scale(0.4); } }
 
-/* El arancel se despliega suave (sin soporte, abre de golpe como antes) */
-:root { interpolate-size: allow-keywords; }
-details::details-content {
-  height: 0;
-  overflow: clip;
-  transition: height 280ms ease, content-visibility 280ms allow-discrete;
-}
-details[open]::details-content { height: auto; }
+/* Cambio de categoría en el arancel */
+.aparece { animation: entra 320ms cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* Diente de la portada: brillo sobre el esmalte y destellos */
+.destello { transform: translateX(-60px) skewX(-16deg); animation: destello 4.5s ease-in-out 800ms infinite; }
+@keyframes destello { 0% { transform: translateX(-60px) skewX(-16deg); } 30%, 100% { transform: translateX(220px) skewX(-16deg); } }
+.brillo { transform-box: fill-box; transform-origin: center; animation: brillo 2.6s ease-in-out infinite; }
+@keyframes brillo { 50% { transform: scale(0.4) rotate(45deg); opacity: 0.3; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .entra > *, .marca { animation: none; }
-  details::details-content { transition: none; }
+  .entra > *, .marca, .aparece, .brillo { animation: none; }
+  .destello { display: none; }
 }

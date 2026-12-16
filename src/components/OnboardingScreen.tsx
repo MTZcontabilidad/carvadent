@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, MessageCircle } from 'lucide-react';
+import { ArrowRight, CalendarCheck, MessageCircle, Tag } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { waLink } from '../data/clinicData';
 import { BrandLogoMark, OnboardingCenterpiece3D } from './Graphics3D';
@@ -15,13 +15,13 @@ const WHATSAPP = waLink('Hola, quiero reservar una hora en CarvaDent.');
 const SLIDES = [
   {
     kicker: 'Odontología y Estética Facial · Iquique',
-    headline: 'Tu Sonrisa y Bienestar en Manos Expertas',
+    headline: 'Tu sonrisa y bienestar en manos expertas',
     subtitle:
       'Atención odontológica integral y estética facial dirigida por la Dra. Claudia Carvajal Espinoza en Sargento Aldea 1666, Iquique.',
   },
   {
     kicker: 'Agenda sin Esfuerzo',
-    headline: 'Reserva tu Hora en Segundos',
+    headline: 'Reserva tu hora en segundos',
     subtitle:
       'Elige tu tratamiento, día y hora, y recibe la confirmación por WhatsApp.',
   },
@@ -31,6 +31,12 @@ const SLIDES = [
     subtitle:
       'Visítanos en Sargento Aldea 1666.',
   },
+];
+
+const VENTAJAS = [
+  { icono: MessageCircle, titulo: 'Reserva por WhatsApp', texto: 'Pide tu hora con un mensaje y recibe la confirmación.' },
+  { icono: Tag, titulo: 'Valores claros en CLP', texto: 'Revisa el arancel antes de pedir tu hora.' },
+  { icono: CalendarCheck, titulo: 'Seguimiento directo', texto: 'Cambia o anula tu hora respondiendo el mismo chat.' },
 ];
 
 export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
@@ -43,40 +49,6 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
 
   return (
     <div className="relative min-h-[100dvh] w-full flex flex-col justify-between items-center px-4 py-6 sm:px-6 md:px-8 lg:px-12 md:py-9 overflow-hidden">
-      {/* Hojas botánicas decorativas sutiles en los bordes */}
-      <svg
-        viewBox="0 0 110 170"
-        className="pointer-events-none fixed -left-5 bottom-24 w-24 h-36 md:w-36 md:h-52 opacity-45 dark:opacity-25"
-        aria-hidden="true"
-      >
-        <path
-          d="M12 155C26 118 42 75 88 46C72 92 48 128 12 155Z"
-          fill="#6781AE"
-          fillOpacity="0.45"
-        />
-        <path
-          d="M5 132C14 102 28 70 62 56C44 90 26 116 5 132Z"
-          fill="#33548E"
-          fillOpacity="0.32"
-        />
-      </svg>
-      <svg
-        viewBox="0 0 110 170"
-        className="pointer-events-none fixed -right-5 bottom-28 w-24 h-36 md:w-36 md:h-52 opacity-45 dark:opacity-25 -scale-x-100"
-        aria-hidden="true"
-      >
-        <path
-          d="M12 155C26 118 42 75 88 46C72 92 48 128 12 155Z"
-          fill="#6781AE"
-          fillOpacity="0.45"
-        />
-        <path
-          d="M5 132C14 102 28 70 62 56C44 90 26 116 5 132Z"
-          fill="#33548E"
-          fillOpacity="0.32"
-        />
-      </svg>
-
       <div className="hidden md:block h-2" aria-hidden="true" />
 
       {/* Tarjeta principal Glassmorphism adaptable (vertical en móvil, 2 columnas desde 768px) */}
@@ -102,7 +74,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-                className="flex flex-col items-center md:items-start"
+                className="entra flex flex-col items-center md:items-start"
               >
                 <p className="text-[14.5px] md:text-[15px] font-semibold text-[#2956A4] dark:text-[#4174CB] mb-2">
                   {current.kicker}
@@ -159,7 +131,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.92 }}
                 transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
-                className="md:scale-105 lg:scale-120"
+                className="md:scale-115 lg:scale-140"
               >
                 <OnboardingCenterpiece3D slide={slideIndex} />
               </motion.div>
@@ -186,30 +158,17 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
 
         {/* Franja inferior de valor en tablet/escritorio */}
         <div className="hidden md:grid grid-cols-3 gap-6 pt-6 border-t border-[#2956A4]/12 dark:border-slate-700/60 text-left">
-          <div>
-            <p className="font-display text-sm font-bold text-[#111B2C] dark:text-[#F1F5F9]">
-              Reserva por WhatsApp
-            </p>
-            <p className="text-xs text-[#546074] dark:text-[#94A3B8] mt-0.5">
-              Pide tu hora con un mensaje y recibe la confirmación.
-            </p>
-          </div>
-          <div>
-            <p className="font-display text-sm font-bold text-[#111B2C] dark:text-[#F1F5F9]">
-              Valores claros en CLP
-            </p>
-            <p className="text-xs text-[#546074] dark:text-[#94A3B8] mt-0.5">
-              Revisa el arancel antes de pedir tu hora.
-            </p>
-          </div>
-          <div>
-            <p className="font-display text-sm font-bold text-[#111B2C] dark:text-[#F1F5F9]">
-              Seguimiento directo
-            </p>
-            <p className="text-xs text-[#546074] dark:text-[#94A3B8] mt-0.5">
-              Cambia o anula tu hora respondiendo el mismo chat.
-            </p>
-          </div>
+          {VENTAJAS.map(({ icono: Icono, titulo, texto }) => (
+            <div key={titulo} className="flex gap-3">
+              <span className="w-10 h-10 shrink-0 rounded-2xl bg-[#2956A4]/10 text-[#2956A4] dark:text-[#4174CB] flex items-center justify-center">
+                <Icono className="w-5 h-5" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="font-display text-sm font-bold text-[#111B2C] dark:text-[#F1F5F9]">{titulo}</p>
+                <p className="text-xs text-[#546074] dark:text-[#94A3B8] mt-0.5">{texto}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 

@@ -132,10 +132,10 @@ export const ServiceDetailScreen: React.FC<ServiceDetailScreenProps> = ({
             >
               <SpecialistAvatar variant={specialist.avatarVariant} name={specialist.name} size="sm" />
               <div className="flex-1 min-w-0">
-                <p className="font-display text-sm font-bold text-[#111B2C] dark:text-[#F1F5F9] truncate">
+                <p className="font-display text-sm font-bold text-[#111B2C] dark:text-[#F1F5F9]">
                   {specialist.name}
                 </p>
-                <p className="text-xs text-[#57647A] dark:text-[#94A3B8] truncate tabular-nums">
+                <p className="text-xs text-[#57647A] dark:text-[#94A3B8] tabular-nums">
                   {specialist.role}
                 </p>
               </div>
@@ -175,10 +175,10 @@ export const ServiceDetailScreen: React.FC<ServiceDetailScreenProps> = ({
               <div className="rounded-[22px] bg-white/80 dark:bg-[#162235]/85 border border-white dark:border-slate-700/60 p-3.5 lg:p-4 flex items-center gap-3">
                 <SpecialistAvatar variant={specialist.avatarVariant} name={specialist.name} size="md" />
                 <div className="min-w-0 flex-1">
-                  <p className="font-display text-[14.5px] lg:text-[15px] font-bold text-[#111B2C] dark:text-[#F1F5F9] truncate">
+                  <p className="font-display text-[14.5px] lg:text-[15px] font-bold text-[#111B2C] dark:text-[#F1F5F9]">
                     {specialist.name}
                   </p>
-                  <p className="text-xs text-[#57647A] dark:text-[#94A3B8] truncate">
+                  <p className="text-xs text-[#57647A] dark:text-[#94A3B8]">
                     {specialist.role}
                   </p>
                 </div>
