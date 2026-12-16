@@ -287,7 +287,7 @@ export const HealthRoutineCard: React.FC<HealthRoutineCardProps> = ({
                       : 'border-2 border-[#B5BFD1] dark:border-slate-500 bg-white dark:bg-[#0E1726]'
                   }`}
                 >
-                  {task.completed && <Check className="w-3.5 h-3.5" strokeWidth={3} />}
+                  {task.completed && <Check className="marca w-3.5 h-3.5" strokeWidth={3} />}
                 </span>
               </button>
 

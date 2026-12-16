@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Bell } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import {
   CLINIC_INFO,
   DEFAULT_ROUTINE_TASKS,
@@ -27,6 +27,7 @@ import {
   ProfileTabView,
   ServicesTabView,
 } from './components/SecondaryTabs';
+import { HealthRoutineCard } from './components/HealthRoutineCard';
 import { ActiveOverlay, Overlays } from './components/Overlays';
 
 function splitBrandName(raw: string): [string, string] {
@@ -47,6 +48,7 @@ function splitBrandName(raw: string): [string, string] {
 const DESKTOP_NAV: { id: MainTab; label: string }[] = [
   { id: 'home', label: 'Inicio' },
   { id: 'services', label: 'Servicios' },
+  { id: 'routine', label: 'Rutina' },
   { id: 'profile', label: 'Perfil' },
 ];
 
@@ -260,6 +262,7 @@ export default function App() {
         : route.view;
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="relative min-h-[100dvh] w-full flex flex-col overflow-x-clip bg-gradient-to-br from-[#E3E9F3] via-[#F4F6FA] to-[#DDE4EF] dark:from-[#0A1019] dark:via-[#0F1724] dark:to-[#0C141F] transition-colors duration-200">
       {/* Orbes suaves ambientales */}
       <div
@@ -378,15 +381,6 @@ export default function App() {
                 specialists={SPECIALISTS}
                 appointments={appointments}
                 unreadNotifications={unreadNotifications}
-                routineTasks={routineTasks}
-                routineFocus={routineFocus}
-                recommendedRoutineFocus={recommendedRoutineFocus}
-                onChangeRoutineFocus={setRoutineFocus}
-                onToggleRoutineTask={handleToggleRoutineTask}
-                onAddCustomRoutineTask={handleAddCustomRoutineTask}
-                onDeleteCustomRoutineTask={handleDeleteCustomRoutineTask}
-                onResetRoutineToday={handleResetRoutineToday}
-                onSendDailySuggestion={handleSendDailySuggestion}
                 onOpenMenu={() => setOverlay('menu')}
                 onOpenNotifications={() => setOverlay('notifications')}
                 onOpenSpecialists={() => setOverlay('specialists')}
@@ -403,6 +397,22 @@ export default function App() {
 
             {route.view === 'main' && route.tab === 'services' && (
               <ServicesTabView services={SERVICES} onSelectService={openServiceDetail} />
+            )}
+
+            {route.view === 'main' && route.tab === 'routine' && (
+              <div className="w-full max-w-3xl mx-auto px-4 sm:px-6 pt-6 md:pt-8 pb-28 md:pb-14">
+                <HealthRoutineCard
+                  tasks={routineTasks}
+                  focus={routineFocus}
+                  recommendedFocus={recommendedRoutineFocus}
+                  onChangeFocus={setRoutineFocus}
+                  onToggleTask={handleToggleRoutineTask}
+                  onAddCustomTask={handleAddCustomRoutineTask}
+                  onDeleteCustomTask={handleDeleteCustomRoutineTask}
+                  onResetToday={handleResetRoutineToday}
+                  onSendDailySuggestion={handleSendDailySuggestion}
+                />
+              </div>
             )}
 
             {route.view === 'main' && route.tab === 'profile' && (
@@ -490,5 +500,6 @@ export default function App() {
         onReplayOnboarding={() => setRoute({ view: 'onboarding' })}
       />
     </div>
+    </MotionConfig>
   );
 }

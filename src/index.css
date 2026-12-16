@@ -177,3 +177,27 @@ button.glass-card { transition: transform 180ms ease, box-shadow 180ms ease; }
 button.glass-card:hover { box-shadow: 0 18px 38px rgba(41,86,164,0.16); }
 details summary { list-style: none; }
 details summary::-webkit-details-marker { display: none; }
+
+/* Entrada de la portada: título, texto y botones, en ese orden */
+.entra > * { animation: entra 600ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.entra > :nth-child(2) { animation-delay: 90ms; }
+.entra > :nth-child(3) { animation-delay: 180ms; }
+@keyframes entra { from { opacity: 0; transform: translateY(14px); } }
+
+/* Marca al completar un hábito */
+.marca { animation: marca 320ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes marca { from { transform: scale(0.4); } }
+
+/* El arancel se despliega suave (sin soporte, abre de golpe como antes) */
+:root { interpolate-size: allow-keywords; }
+details::details-content {
+  height: 0;
+  overflow: clip;
+  transition: height 280ms ease, content-visibility 280ms allow-discrete;
+}
+details[open]::details-content { height: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .entra > *, .marca { animation: none; }
+  details::details-content { transition: none; }
+}

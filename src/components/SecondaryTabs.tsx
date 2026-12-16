@@ -13,6 +13,7 @@ import {
   Sun,
   Tag,
 } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { CLINIC_INFO, formatCLP, ARANCEL, waLink } from '../data/clinicData';
 import {
   Appointment,
@@ -92,60 +93,50 @@ export const ServicesTabView: React.FC<{
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 lg:gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+        <AnimatePresence mode="popLayout" initial={false}>
         {filtered.map((service) => (
-          <button
+          <motion.button
+            layout
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.96 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
             key={service.id}
             type="button"
             onClick={() => onSelectService(service.id)}
-            className="w-full glass-card rounded-[24px] p-4 md:p-5 flex items-center md:flex-col md:items-start gap-3.5 md:gap-4 text-left hover:-translate-y-0.5 hover:bg-white/90 dark:hover:bg-[#1A273D]/90 active:scale-[0.99] transition-all cursor-pointer"
+            className="w-full min-h-[88px] glass-card rounded-[20px] p-3 flex items-center gap-3 text-left hover:bg-white/90 dark:hover:bg-[#1A273D]/90 transition-colors cursor-pointer group"
           >
-            <div className="w-16 h-16 md:w-full md:h-28 lg:h-32 rounded-2xl bg-gradient-to-b from-[#E6ECF6] to-[#D6DFEF]/80 dark:from-[#15283C] dark:to-[#102032] border border-white dark:border-slate-700/60 flex items-center justify-center shrink-0">
-              <div className="md:scale-[1.7]">
-                <ServiceVisual3D visualId={service.visualId} size="md" />
-              </div>
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-b from-[#E6ECF6] to-[#D6DFEF]/80 dark:from-[#15283C] dark:to-[#102032] border border-white dark:border-slate-700/60 flex items-center justify-center shrink-0">
+              <ServiceVisual3D visualId={service.visualId} size="md" />
             </div>
-            <div className="flex-1 min-w-0 w-full space-y-1">
-              <p className="text-[11px] font-semibold text-[#2956A4] dark:text-[#4174CB]">
-                {service.category}
-              </p>
-              <h2 className="font-display text-[15px] md:text-[16.5px] font-bold text-[#111B2C] dark:text-[#F1F5F9] truncate">
+            <div className="flex-1 min-w-0">
+              <h2 className="font-display text-sm font-bold text-[#111B2C] dark:text-[#F1F5F9] leading-snug">
                 {service.title}
               </h2>
-              <p className="hidden md:block text-xs text-[#57647A] dark:text-[#94A3B8] line-clamp-2 leading-relaxed">
-                {service.tagline}
-              </p>
-              <div className="pt-1 flex items-center justify-between gap-2">
-                <p className="text-[12px] text-[#57647A] dark:text-[#94A3B8] tabular-nums">
-                  {service.desde && 'Desde '}
-                  <span className="font-bold text-[#111B2C] dark:text-[#F1F5F9]">
-                    {formatCLP(service.startingPrice)}
-                  </span>
-                </p>
-                <span className="hidden md:inline-flex items-center gap-0.5 text-xs font-semibold text-[#2956A4] dark:text-[#4174CB] whitespace-nowrap">
-                  Ver más <ChevronRight className="w-3.5 h-3.5" />
+              <p className="mt-1 text-[13px] text-[#57647A] dark:text-[#94A3B8] tabular-nums">
+                {service.desde && 'Desde '}
+                <span className="font-bold text-[#111B2C] dark:text-[#F1F5F9]">
+                  {formatCLP(service.startingPrice)}
                 </span>
-              </div>
+              </p>
             </div>
-            <div className="md:hidden w-9 h-9 rounded-full bg-[#E9EDF5] dark:bg-[#152C3E] border border-white dark:border-slate-700/60 flex items-center justify-center text-[#2956A4] dark:text-[#4174CB] shrink-0">
-              <ChevronRight className="w-4 h-4" />
-            </div>
-          </button>
+            <ChevronRight aria-hidden="true" className="w-4 h-4 text-[#2956A4] dark:text-[#4174CB] shrink-0 transition-transform group-hover:translate-x-1" />
+          </motion.button>
         ))}
+        </AnimatePresence>
         {consulta && (
           <a
             href={consulta}
             target="_blank"
             rel="noreferrer"
-            className="rounded-[24px] p-5 flex flex-col justify-center gap-2 bg-[#2956A4] hover:bg-[#173870] text-white transition-colors"
+            className="min-h-[88px] rounded-[20px] px-4 py-3 flex items-center justify-between gap-3 bg-[#2956A4] hover:bg-[#173870] text-white transition-colors"
           >
-            <span className="font-display text-[17px] font-bold">¿No sabes qué necesitas?</span>
-            <span className="text-[13px] leading-relaxed text-white/90">
-              Cuéntanos qué te pasa y te ayudamos a pedir tu hora.
+            <span>
+              <span className="block font-display text-sm font-bold">¿No sabes qué necesitas?</span>
+              <span className="block mt-1 text-[13px] text-white/90">Escríbenos por WhatsApp</span>
             </span>
-            <span className="inline-flex items-center gap-1 text-[13px] font-semibold">
-              Escribir por WhatsApp <ChevronRight className="w-4 h-4" />
-            </span>
+            <ChevronRight aria-hidden="true" className="w-4 h-4 shrink-0" />
           </a>
         )}
       </div>
@@ -167,7 +158,7 @@ export const ServicesTabView: React.FC<{
             No hay tratamientos con “{busqueda.trim()}”. Prueba otra palabra o consúltanos por WhatsApp.
           </p>
         )}
-        <div className="grid gap-3 md:grid-cols-2 items-start">
+        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3 items-start">
           {(buscado ? encontradas : categoriasArancel).map((cat) => (
             <details key={`${cat}-${!!buscado}`} open={!!buscado} className="group/cat glass-card rounded-[20px] px-4">
               <summary className="min-h-[56px] flex items-center justify-between gap-3 cursor-pointer text-sm font-bold text-[#111B2C] dark:text-[#F1F5F9]">

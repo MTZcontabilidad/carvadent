@@ -19,15 +19,12 @@ import {
 import { formatCLP } from '../data/clinicData';
 import {
   Appointment,
-  RoutineFocus,
-  RoutineTask,
   ServiceCategory,
   ServiceItem,
   Specialist,
 } from '../types/clinic';
 import { ServiceVisual3D, SpecialistAvatar } from './Graphics3D';
 import { Visitanos } from './Visitanos';
-import { HealthRoutineCard } from './HealthRoutineCard';
 
 interface HomeScreenProps {
   brandFirst: string;
@@ -36,19 +33,6 @@ interface HomeScreenProps {
   specialists: Specialist[];
   appointments: Appointment[];
   unreadNotifications: number;
-  routineTasks: RoutineTask[];
-  routineFocus: RoutineFocus;
-  recommendedRoutineFocus?: RoutineFocus;
-  onChangeRoutineFocus: (focus: RoutineFocus) => void;
-  onToggleRoutineTask: (taskId: string) => void;
-  onAddCustomRoutineTask: (
-    title: string,
-    area: RoutineTask['area'],
-    timeOfDay: RoutineTask['timeOfDay']
-  ) => void;
-  onDeleteCustomRoutineTask: (taskId: string) => void;
-  onResetRoutineToday: () => void;
-  onSendDailySuggestion: (title: string, body: string) => void;
   onOpenMenu: () => void;
   onOpenNotifications: () => void;
   onOpenSpecialists: () => void;
@@ -75,15 +59,6 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   specialists,
   appointments,
   unreadNotifications,
-  routineTasks,
-  routineFocus,
-  recommendedRoutineFocus,
-  onChangeRoutineFocus,
-  onToggleRoutineTask,
-  onAddCustomRoutineTask,
-  onDeleteCustomRoutineTask,
-  onResetRoutineToday,
-  onSendDailySuggestion,
   onOpenMenu,
   onOpenNotifications,
   onOpenSpecialists,
@@ -339,7 +314,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               <div className="pointer-events-none absolute -right-6 -bottom-10 w-44 h-44 md:w-60 md:h-60 rounded-full bg-white/55 dark:bg-[#4174CB]/12 blur-2xl" />
 
               <div className="relative z-10 flex items-center justify-between gap-4">
-                <div className="max-w-[66%] md:max-w-[68%] space-y-2 md:space-y-3">
+                <div className="entra max-w-[66%] md:max-w-[68%] space-y-2 md:space-y-3">
                   <h1 className="font-display text-[20px] sm:text-[23px] md:text-[26px] lg:text-[32px] leading-[1.16] font-extrabold text-[#111B2C] dark:text-[#F8FAFC] tracking-tight">
                     Odontología y Estética Facial en Iquique.
                   </h1>
@@ -441,18 +416,6 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               </div>
             </section>
 
-            {/* Rutina de Salud Diaria (Checklist de higiene dental y cuidado estético) */}
-            <HealthRoutineCard
-              tasks={routineTasks}
-              focus={routineFocus}
-              recommendedFocus={recommendedRoutineFocus}
-              onChangeFocus={onChangeRoutineFocus}
-              onToggleTask={onToggleRoutineTask}
-              onAddCustomTask={onAddCustomRoutineTask}
-              onDeleteCustomTask={onDeleteCustomRoutineTask}
-              onResetToday={onResetRoutineToday}
-              onSendDailySuggestion={onSendDailySuggestion}
-            />
           </div>
 
           {/* BARRA LATERAL DERECHA (Visible desde tablet/escritorio md:) */}

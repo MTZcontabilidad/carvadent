@@ -1,5 +1,5 @@
 import React from 'react';
-import { BriefcaseMedical, Home, User } from 'lucide-react';
+import { BriefcaseMedical, Home, ListChecks, User } from 'lucide-react';
 import { motion } from 'motion/react';
 import { MainTab } from '../types/clinic';
 
@@ -15,6 +15,7 @@ const NAV_ITEMS: {
 }[] = [
   { id: 'home', label: 'Inicio', icon: Home },
   { id: 'services', label: 'Servicios', icon: BriefcaseMedical },
+  { id: 'routine', label: 'Rutina', icon: ListChecks },
   { id: 'profile', label: 'Perfil', icon: User },
 ];
 
@@ -26,7 +27,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
     <div className="md:hidden fixed bottom-3 inset-x-4 z-30 pointer-events-none flex justify-center">
       <nav
         aria-label="Navegación móvil"
-        className="pointer-events-auto w-full max-w-md glass-card-strong rounded-[26px] px-2 py-1.5 grid grid-cols-3 items-center"
+        className="pointer-events-auto w-full max-w-md glass-card-strong rounded-[26px] px-2 py-1.5 grid grid-cols-4 items-center"
       >
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;

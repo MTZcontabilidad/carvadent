@@ -97,7 +97,7 @@ export interface ClinicNotification {
   read: boolean;
 }
 
-export type MainTab = 'home' | 'services' | 'messages' | 'offers' | 'profile';
+export type MainTab = 'home' | 'services' | 'messages' | 'offers' | 'profile' | 'routine';
 
 export type RoutineFocus = 'Combinada' | 'Dental' | 'Estética Facial' | 'Post-Blanqueamiento';
 
