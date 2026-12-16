@@ -131,12 +131,12 @@ export const SERVICES: ServiceItem[] = [
 ];
 
 // Próximos 6 días sin contar domingos
-export const DATE_OPTIONS: DateOption[] = Array.from({ length: 8 }, (_, i) => {
+export const DATE_OPTIONS: DateOption[] = Array.from({ length: 10 }, (_, i) => {
   const d = new Date();
   d.setDate(d.getDate() + i + 1);
   return d;
 })
-  .filter((d) => d.getDay() !== 0)
+  .filter((d) => d.getDay() !== 0 && d.getDay() !== 6) // atiende lunes a viernes
   .slice(0, 6)
   .map((d) => {
     const txt = (o: Intl.DateTimeFormatOptions) => d.toLocaleDateString('es-CL', o).replace('.', '');
@@ -151,12 +151,12 @@ export const DATE_OPTIONS: DateOption[] = Array.from({ length: 8 }, (_, i) => {
   });
 
 export const TIME_SLOTS: string[] = [
-  '09:00',
-  '10:30',
+  '10:00',
+  '11:00',
   '12:00',
-  '14:00',
-  '15:30',
-  '17:00',
+  '15:00',
+  '16:00',
+  '18:00',
 ];
 
 export const INITIAL_APPOINTMENTS: Appointment[] = [];
